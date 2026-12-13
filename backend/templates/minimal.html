@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Minimal Resume</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #222;
+            font-size: 9.5pt;
+            line-height: 1.4;
+            background: white;
+        }
+
+        .resume {
+            padding: 38px 45px;
+        }
+
+        /* HEADER */
+        .header {
+            margin-bottom: 21px;
+        }
+
+        .name {
+            font-size: 27pt;
+            font-weight: 700;
+            color: #111;
+            letter-spacing: -0.8px;
+        }
+
+        .job-title {
+            font-size: 11pt;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        .contact {
+            font-size: 9pt;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        .contact span {
+            margin-right: 10px;
+        }
+
+        .links {
+            font-size: 9pt;
+            margin-top: 7px;
+        }
+
+        a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .links a {
+            margin-right: 12px;
+        }
+
+        /* SECTIONS */
+        .section {
+            margin-top: 17px;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            font-size: 10.5pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #111;
+            border-bottom: 1px solid #222;
+            padding-bottom: 5px;
+            margin-bottom: 9px;
+        }
+
+        .summary {
+            text-align: justify;
+        }
+
+        /* SKILLS */
+        .skills {
+            line-height: 1.7;
+        }
+
+        /* ITEMS */
+        .item {
+            margin-bottom: 11px;
+            page-break-inside: avoid;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .item-title {
+            font-size: 10pt;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .item-date {
+            font-size: 8.5pt;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .item-subtitle {
+            font-size: 9pt;
+            color: #555;
+            margin-top: 2px;
+        }
+
+        .item-description {
+            margin-top: 4px;
+        }
+
+        ul {
+            padding-left: 17px;
+            margin-top: 4px;
+        }
+
+        li {
+            margin-bottom: 3px;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="resume">
+
+        <header class="header">
+            <h1 class="name">{{name}}</h1>
+
+            <div class="job-title">{{jobTitle}}</div>
+
+            <div class="contact">
+                <span>{{email}}</span>
+                <span>{{phone}}</span>
+                <span>{{location}}</span>
+            </div>
+
+            <div class="links">{{links}}</div>
+        </header>
+
+        <section class="section">
+            <h2 class="section-title">Summary</h2>
+            <p class="summary">{{summary}}</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills">{{skills}}</div>
+        </section>
+
+        {{experience}}
+
+        {{projects}}
+
+        {{education}}
+
+        {{certifications}}
+
+        {{achievements}}
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+.gh-footer {
+  padding: 36px 0 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+  color: #6f6e69;
+}
+
+.gh-footer-brand {
+  color: #141413;
+}
+
+.gh-footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.gh-footer-links a:hover {
+  color: #141413;
+}

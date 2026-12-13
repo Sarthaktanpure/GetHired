@@ -1,0 +1,108 @@
+.gh-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 249, 246, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e6e4dd;
+}
+
+.gh-nav {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 15px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.gh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  color: #141413;
+}
+
+.gh-brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #141413;
+  color: #faf9f6;
+  display: grid;
+  place-items: center;
+}
+
+.gh-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #5e5d59;
+}
+
+.gh-nav-links a {
+  transition: color 0.18s ease;
+}
+
+.gh-nav-links a:hover {
+  color: #141413;
+}
+
+.gh-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gh-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.gh-nav-btn-primary {
+  background: #141413;
+  color: #faf9f6;
+}
+
+.gh-nav-btn-primary:hover {
+  background: #2b2a28;
+  transform: translateY(-1px);
+}
+
+.gh-nav-btn-ghost {
+  background: transparent;
+  color: #5e5d59;
+  padding: 10px 14px;
+}
+
+.gh-nav-btn-ghost:hover {
+  color: #141413;
+}
+
+@media (max-width: 720px) {
+  .gh-nav {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .gh-nav-links {
+    display: none;
+  }
+}
