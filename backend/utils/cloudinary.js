@@ -14,8 +14,9 @@ const uploadFromBuffer = (buffer) => {
   return new Promise((resolve, reject) => {
     const uploadStream = cloudinary.uploader.upload_stream(
       {
-        folder: "uploads", // Optional: target folder in Cloudinary
-        resource_type: "raw", // Automatically detect image, video, raw (PDFs, etc.)
+        folder: "resumes",
+        resource_type: "raw",
+        public_id: `resume-${Date.now()}.pdf`,
       },
       (error, result) => {
         if (error) return reject(error);
@@ -24,7 +25,7 @@ const uploadFromBuffer = (buffer) => {
     );
 
     // Convert buffer to a readable stream and pipe to Cloudinary
-    Readable.from(buffer).pipe(uploadStream);
+    Readable.from([buffer]).pipe(uploadStream);
   });
 };
 

@@ -1,0 +1,163 @@
+.ats-results-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ats-graphs-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.ats-gauge-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.ats-gauge-svg {
+  transform: rotate(-90deg);
+}
+
+.ats-gauge-center {
+  position: absolute;
+  text-align: center;
+}
+
+.ats-gauge-num {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #141413;
+  line-height: 1;
+}
+
+.ats-gauge-sub {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6f6e69;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ats-bars-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ats-bar-item-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: #141413;
+  margin-bottom: 6px;
+}
+
+.ats-bar-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #5e5d59;
+  font-weight: 500;
+}
+
+.ats-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #efede7;
+  overflow: hidden;
+  border: 1px solid #e4e1d8;
+}
+
+.ats-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.ats-bar-fill.ink {
+  background: #141413;
+}
+
+.ats-bar-fill.sage {
+  background: #1f4e3d;
+}
+
+.ats-bar-fill.rust {
+  background: #9a3412;
+}
+
+.ats-keywords-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.ats-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.ats-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.ats-chip.match {
+  color: #1f4e3d;
+  background: #eef5f1;
+  border: 1px solid #d4e4da;
+}
+
+.ats-chip.miss {
+  color: #9a3412;
+  background: #fef2ee;
+  border: 1px solid #f5d0c5;
+}
+
+.ats-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 56px;
+}
+
+.ats-list {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #3f3e3a;
+}
+
+.ats-list li + li {
+  margin-top: 8px;
+}
+
+.ats-empty-state {
+  text-align: center;
+  padding: 56px 28px;
+  background: #f3f1eb;
+  border: 1px dashed #d4d0c5;
+  border-radius: 18px;
+  color: #5e5d59;
+}
+
+@media (max-width: 900px) {
+  .ats-graphs-row,
+  .ats-keywords-grid,
+  .ats-insights-grid {
+    grid-template-columns: 1fr;
+  }
+}

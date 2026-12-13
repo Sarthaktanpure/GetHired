@@ -6,6 +6,7 @@ const cors = require("cors");
 const authRoutes = require("./routes/auth.route.js");
 const templateRoutes = require("./routes/template.route.js");
 const resumeCreateRoutes = require("./routes/create.route.js");
+const atsRoutes = require("./routes/ats.route.js");
 const { upload } = require("./middlewares/multer.js");
 const { uploadFromBuffer } = require("./utils/cloudinary.js");
 
@@ -36,6 +37,8 @@ app.use(express.static(path.join(__dirname, "public")));
 //     });
 //   }
 // });
+
+app.use("/api/resume", atsRoutes);
 
 app.use("/api/templates", templateRoutes);
 

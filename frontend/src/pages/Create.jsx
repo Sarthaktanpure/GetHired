@@ -39,6 +39,9 @@ function Create() {
   const [title, setTitle] = useState("My Resume");
   const [template, setTemplate] = useState("modern");
   const [jobDescription, setJobDescription] = useState("");
+  const [downloadUrl, setDownloadUrl] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [summary, setSummary] = useState(
     "Frontend-focused software engineer with 4+ years building resilient web products, design systems, and low-latency customer dashboards.",
   );
@@ -140,6 +143,9 @@ function Create() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setIsGenerating(true);
+    setSubmitError("");
+    setDownloadUrl("");
     const formattedProjects = projects.map((proj) => ({
       ...proj,
       technologies:
@@ -151,23 +157,26 @@ function Create() {
           : proj.technologies,
     }));
 
-    await axios.post("http://localhost:3000/api/resume/create", {
-      title,
-      personalInfo,
-      summary,
-      education,
-      experience,
-      projects: formattedProjects,
-      skills,
-      certifications,
-      achievements,
-      template,
-      jobDescription,
-    }).then((res) => {
-      console.log(res.data);
-    }).catch((err) => {
-      console.log(err);
-    })
+    try {
+      const response = await axios.post("http://localhost:3000/api/resume/create", {
+        title,
+        personalInfo,
+        summary,
+        education,
+        experience,
+        projects: formattedProjects,
+        skills,
+        certifications,
+        achievements,
+        template,
+        jobDescription,
+      });
+      setDownloadUrl(response.data.data.pdfUrl);
+    } catch (err) {
+      setSubmitError(err.response?.data?.message || "Could not create your resume. Please try again.");
+    } finally {
+      setIsGenerating(false);
+    }
   }
 
   return (
@@ -826,15 +835,39 @@ function Create() {
               <span style={{ fontSize: 13, color: "#6f6e69" }}>
                 Template: <strong>{template}</strong> · {title || "My Resume"}
               </span>
-              <button type="submit" className="gh-btn gh-btn-primary" onClick={handleSubmit}>
-                Generate With AI
-              </button>
+              {downloadUrl ? (
+                <a
+                  className="gh-btn gh-btn-primary cr-ai-flame-tab"
+                  href={downloadUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() =>
+                    window.setTimeout(() => setDownloadUrl(""), 1000)
+                  }
+                >
+                  Download AI Resume
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="gh-btn gh-btn-primary cr-ai-flame-tab"
+                  onClick={handleSubmit}
+                  disabled={isGenerating}
+                >
+                  {isGenerating ? "Generating..." : "Generate With AI"}
+                </button>
+              )}
+              {submitError && (
+                <span role="alert" style={{ color: "#b42318" }}>
+                  {submitError}
+                </span>
+              )}
               <button
                 type="button"
                 className="gh-btn gh-btn-primary"
                 onClick={() => window.print()}
               >
-                Print / Save as PDF
+                Generate Manual Resume
               </button>
             </div>
           </div>

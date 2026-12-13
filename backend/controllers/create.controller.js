@@ -1,6 +1,7 @@
 const Resume = require("../models/resume.model.js");
 const generateResume = require("../utils/generateResume.js");
 const { ai, getGemini } = require("../gemini.config.js");
+const { uploadFromBuffer } = require("../utils/cloudinary.js");
 
 
 async function improveResume(resumeData) {
@@ -133,28 +134,35 @@ module.exports.createResumeController = async (req, res) => {
     try {
         const resumeData = req.body;
         // console.log(resumeData);
-        if (!resumeData) {
+        if (!resumeData || typeof resumeData !== "object") {
             return res.status(401).json({
-                mesage: "provide resume data"
+                message: "Provide resume data"
             });
         }
-        try {
-            const improvedData = await improveResume(resumeData);
-            console.log(improvedData);
-            const resume = await generateResume(
-                improvedData,
-                improvedData.template || resumeData.template || "modern"
-            );
-            console.log(resume);
-        } catch (err) {
-            console.log(err);
-        }
+
+        const improvedData = await improveResume(resumeData);
+        const pdfBuffer = await generateResume(
+            improvedData,
+            improvedData.template || resumeData.template || "modern"
+        );
+        const cloudinaryResult = await uploadFromBuffer(pdfBuffer);
+        const savedResume = await Resume.create({
+            ...improvedData,
+            pdfUrl: cloudinaryResult.secure_url,
+            cloudinaryPublicId: cloudinaryResult.public_id,
+        });
+
         return res.status(201).json({
-            data: resumeData,
-        })
+            message: "Resume created successfully",
+            data: {
+                id: savedResume._id,
+                title: savedResume.title,
+                pdfUrl: savedResume.pdfUrl,
+            },
+        });
     } catch (err) {
         return res.status(500).json({
             message: err.message,
         })
     }
-} 
+}

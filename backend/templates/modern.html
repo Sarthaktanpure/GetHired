@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Professional Resume</title>
+    <title>Modern Resume</title>
 
     <style>
         * {
@@ -13,146 +13,146 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            color: #252b35;
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            color: #1f2937;
             background: #ffffff;
-            font-size: 10pt;
-            line-height: 1.45;
+            font-size: 9.2pt;
+            line-height: 1.42;
         }
 
         .resume {
             width: 100%;
-            padding: 35px 42px;
+            padding: 28px 36px;
         }
 
-        /* HEADER */
+        /* HEADER (Resume_5 inline style) */
         .header {
-            border-bottom: 2px solid #243b53;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
+        }
+
+        .name-row {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .name {
-            font-size: 27pt;
+            font-size: 20pt;
             font-weight: 700;
-            color: #17365d;
-            letter-spacing: -0.5px;
+            color: #111827;
+            letter-spacing: -0.3px;
         }
 
         .job-title {
             font-size: 13pt;
-            color: #526477;
-            margin-top: 4px;
+            font-weight: 600;
+            color: #2563eb;
         }
 
-        .contact {
-            margin-top: 10px;
-            font-size: 9pt;
+        .contact-line {
+            margin-top: 5px;
+            font-size: 8.6pt;
             color: #4b5563;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
         }
 
-        .contact span {
-            margin-right: 12px;
+        .contact-line span:empty,
+        .links:empty {
+            display: none;
         }
 
         a {
-            color: #245b91;
+            color: #2563eb;
             text-decoration: none;
         }
 
         /* SECTIONS */
         .section {
-            margin-top: 18px;
+            margin-top: 13px;
             page-break-inside: avoid;
         }
 
         .section-title {
-            font-size: 12pt;
+            font-size: 9.5pt;
             font-weight: 700;
-            color: #17365d;
+            color: #1d4ed8;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
-            border-bottom: 1px solid #cbd5e1;
-            padding-bottom: 5px;
-            margin-bottom: 9px;
+            letter-spacing: 0.7px;
+            border-bottom: 1px solid #d1d5db;
+            padding-bottom: 3px;
+            margin-bottom: 7px;
         }
 
         .summary {
-            color: #333b46;
-            text-align: justify;
+            color: #1f2937;
         }
 
         /* SKILLS */
         .skills {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 5px 8px;
         }
 
         .skill {
-            background: #f1f5f9;
-            border: 1px solid #dbe3ec;
-            padding: 4px 8px;
+            background: #f3f6fc;
+            border: 1px solid #dbe4f3;
+            color: #1e293b;
+            padding: 2px 8px;
             border-radius: 3px;
-            font-size: 9pt;
+            font-size: 8.5pt;
+            font-weight: 500;
         }
 
-        /* COMMON ITEMS */
+        /* 3-COLUMN ITEMS (Resume_5 layout) */
         .item {
-            margin-bottom: 12px;
+            margin-bottom: 9px;
             page-break-inside: avoid;
         }
 
         .item-header {
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: baseline;
-            gap: 12px;
+            gap: 10px;
+            margin-bottom: 3px;
         }
 
         .item-title {
             font-weight: 700;
-            color: #26384a;
-            font-size: 10.5pt;
+            color: #111827;
+            font-size: 9.5pt;
+            text-align: left;
+        }
+
+        .item-role {
+            font-weight: 600;
+            color: #2563eb;
+            font-size: 9.2pt;
+            text-align: center;
         }
 
         .item-date {
-            color: #64748b;
-            font-size: 9pt;
+            color: #6b7280;
+            font-size: 8.5pt;
+            text-align: right;
             white-space: nowrap;
         }
 
-        .item-subtitle {
-            color: #526477;
-            font-size: 9.5pt;
-            margin-top: 2px;
-        }
-
-        .item-description {
-            margin-top: 5px;
-        }
-
         ul {
-            padding-left: 17px;
-            margin-top: 5px;
+            padding-left: 16px;
+            margin-top: 3px;
         }
 
         li {
-            margin-bottom: 3px;
-            padding-left: 2px;
+            margin-bottom: 2.5px;
+            color: #1f2937;
         }
 
-        /* LINKS */
-        .links {
-            margin-top: 7px;
-            font-size: 9pt;
-        }
-
-        .links a {
-            margin-right: 12px;
-        }
-
-        /* PDF */
         @page {
             size: A4;
             margin: 0;
@@ -163,72 +163,44 @@
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
-
-            .resume {
-                padding: 35px 42px;
-            }
-
-            a {
-                color: #245b91;
-            }
         }
     </style>
 </head>
 
 <body>
-
     <div class="resume">
-
-        <!-- HEADER -->
         <header class="header">
+            <div class="name-row">
+                <h1 class="name">{{name}}</h1>
+                <span class="job-title">{{jobTitle}}</span>
+            </div>
 
-            <h1 class="name">{{name}}</h1>
-
-            <div class="job-title">{{jobTitle}}</div>
-
-            <div class="contact">
-                <span>{{email}}</span>
-                <span>{{phone}}</span>
+            <div class="contact-line">
                 <span>{{location}}</span>
+                <span>·</span>
+                <span>{{email}}</span>
+                <span>·</span>
+                <span>{{phone}}</span>
+                <span class="links">· {{links}}</span>
             </div>
-
-            <div class="links">
-                {{links}}
-            </div>
-
         </header>
 
-        <!-- SUMMARY -->
         <section class="section">
-            <h2 class="section-title">Professional Summary</h2>
+            <h2 class="section-title">Profile Summary</h2>
             <p class="summary">{{summary}}</p>
         </section>
 
-        <!-- SKILLS -->
         <section class="section">
             <h2 class="section-title">Technical Skills</h2>
-            <div class="skills">
-                {{skills}}
-            </div>
+            <div class="skills">{{skills}}</div>
         </section>
 
-        <!-- EXPERIENCE -->
-        {{experience}}
-
-        <!-- PROJECTS -->
-        {{projects}}
-
-        <!-- EDUCATION -->
         {{education}}
-
-        <!-- CERTIFICATIONS -->
+        {{experience}}
+        {{projects}}
         {{certifications}}
-
-        <!-- ACHIEVEMENTS -->
         {{achievements}}
-
     </div>
-
 </body>
 
 </html>

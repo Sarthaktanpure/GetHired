@@ -63,6 +63,14 @@ const resumeSchema = new mongoose.Schema({
         type: String,
         default: "modern"
     },
+    pdfUrl: {
+        type: String,
+        required: true
+    },
+    cloudinaryPublicId: {
+        type: String,
+        required: true
+    },
     jobDescription: {
         type: String,
     }
