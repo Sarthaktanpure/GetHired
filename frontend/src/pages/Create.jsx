@@ -151,29 +151,35 @@ function Create() {
       technologies:
         typeof proj.technologies === "string"
           ? proj.technologies
-            .split(",")
-            .map((t) => t.trim())
-            .filter(Boolean)
+              .split(",")
+              .map((t) => t.trim())
+              .filter(Boolean)
           : proj.technologies,
     }));
 
     try {
-      const response = await axios.post("http://localhost:3000/api/resume/create", {
-        title,
-        personalInfo,
-        summary,
-        education,
-        experience,
-        projects: formattedProjects,
-        skills,
-        certifications,
-        achievements,
-        template,
-        jobDescription,
-      });
+      const response = await axios.post(
+        "http://localhost:3000/api/resume/create",
+        {
+          title,
+          personalInfo,
+          summary,
+          education,
+          experience,
+          projects: formattedProjects,
+          skills,
+          certifications,
+          achievements,
+          template,
+          jobDescription,
+        },
+      );
       setDownloadUrl(response.data.data.pdfUrl);
     } catch (err) {
-      setSubmitError(err.response?.data?.message || "Could not create your resume. Please try again.");
+      setSubmitError(
+        err.response?.data?.message ||
+          "Could not create your resume. Please try again.",
+      );
     } finally {
       setIsGenerating(false);
     }
@@ -203,7 +209,9 @@ function Create() {
             {/* Document Settings */}
             <div className="cr-section-card">
               <div className="cr-section-head">
-                <h2 className="cr-section-title">Resume Details &amp; Layout</h2>
+                <h2 className="cr-section-title">
+                  Resume Details &amp; Layout
+                </h2>
               </div>
 
               <div className="cr-grid-2">
@@ -867,7 +875,7 @@ function Create() {
                 className="gh-btn gh-btn-primary"
                 onClick={() => window.print()}
               >
-                Generate Manual Resume
+                Get Manual Resume
               </button>
             </div>
           </div>
